@@ -90,8 +90,8 @@ If OpenWindow(0, 0, 0, 800, 600, "9-slice Vehicles Generator", #PB_Window_System
   AddGadgetItem(2, -1, d$(1))
   ; =======================================================
   ComboBoxGadget(3, 10, 10, 200, 25)
-  TextGadget(20, 15, 45, 40, 25, "Scale:")
-  TextGadget(43, 15, 85, 40, 25, "YMove:")
+  TextGadget(20, 15, 45, 40, 25, "Size:")
+  TextGadget(43, 15, 85, 40, 25, "Ypos:")
   SpinGadget(8, 70, 40, 60, 25, 0, 7, #PB_Spin_Numeric)
   SpinGadget(9, 130, 40, 60, 25, 0, 7, #PB_Spin_Numeric)
   SpinGadget(38, 70, 80, 60, 25, -8, 8, #PB_Spin_Numeric)
@@ -101,8 +101,8 @@ If OpenWindow(0, 0, 0, 800, 600, "9-slice Vehicles Generator", #PB_Window_System
   AddGadgetItem(2, -1, d$(2))
   ; =======================================================
   ComboBoxGadget(4, 10, 10, 200, 25)
-  TextGadget(21, 15, 45, 40, 25, "Scale:")
-  TextGadget(44, 15, 85, 40, 25, "YMove:")
+  TextGadget(21, 15, 45, 40, 25, "Stretch:")
+  TextGadget(44, 15, 85, 40, 25, "Ypos:")
   SpinGadget(10, 70, 40, 60, 25, 0, 7, #PB_Spin_Numeric)
   SpinGadget(11, 130, 40, 60, 25, 0, 7, #PB_Spin_Numeric)
   SpinGadget(39, 70, 80, 60, 25, -8, 8, #PB_Spin_Numeric)
@@ -112,8 +112,8 @@ If OpenWindow(0, 0, 0, 800, 600, "9-slice Vehicles Generator", #PB_Window_System
   AddGadgetItem(2, -1, d$(3))
   ; =======================================================
   ComboBoxGadget(5, 10, 10, 200, 25)
-  TextGadget(22, 15, 45, 40, 25, "Scale:")
-  TextGadget(45, 15, 85, 40, 25, "YMove:")
+  TextGadget(22, 15, 45, 40, 25, "Size:")
+  TextGadget(45, 15, 85, 40, 25, "Ypos:")
   SpinGadget(12, 70, 40, 60, 25, 0, 7, #PB_Spin_Numeric)
   SpinGadget(13, 130, 40, 60, 25, 0, 7, #PB_Spin_Numeric)
   SpinGadget(40, 70, 80, 60, 25, -8, 8, #PB_Spin_Numeric)
@@ -123,8 +123,8 @@ If OpenWindow(0, 0, 0, 800, 600, "9-slice Vehicles Generator", #PB_Window_System
   AddGadgetItem(2, -1, d$(4))
   ; =======================================================
   ComboBoxGadget(6, 10, 10, 200, 25)
-  TextGadget(23, 15, 45, 40, 25, "Scale:")
-  TextGadget(46, 15, 85, 40, 25, "YMove:")
+  TextGadget(23, 15, 45, 40, 25, "Size:")
+  TextGadget(46, 15, 85, 40, 25, "Ypos:")
   SpinGadget(14, 70, 40, 60, 25, 0, 7, #PB_Spin_Numeric)
   SpinGadget(15, 130, 40, 60, 25, 0, 7, #PB_Spin_Numeric)
   SpinGadget(41, 70, 80, 60, 25, -8, 8, #PB_Spin_Numeric)
@@ -134,8 +134,8 @@ If OpenWindow(0, 0, 0, 800, 600, "9-slice Vehicles Generator", #PB_Window_System
   AddGadgetItem(2, -1, d$(5))
   ; =======================================================
   ComboBoxGadget(7, 10, 10, 200, 25)
-  TextGadget(24, 15, 45, 40, 25, "Scale:")
-  TextGadget(47, 15, 85, 40, 25, "YMove:")
+  TextGadget(24, 15, 45, 40, 25, "Size:")
+  TextGadget(47, 15, 85, 40, 25, "Ypos:")
   SpinGadget(16, 70, 40, 60, 25, 0, 7, #PB_Spin_Numeric)
   SpinGadget(17, 130, 40, 60, 25, 0, 7, #PB_Spin_Numeric)
   SpinGadget(42, 70, 80, 60, 25, -8, 8, #PB_Spin_Numeric)
@@ -399,6 +399,8 @@ Procedure Draw9SliceSprite(n.i, w.i, h.i)
     EndIf
   Next
   
+  If Not IsImage(n) : ProcedureReturn : EndIf 
+  
   GrabImage(n, 21, 0, 0, width(n), height(n))
   GrabImage(n, 22, width(n), 0, width(n), height(n))
   GrabImage(n, 23, 2 * width(n), 0, width(n), height(n))
@@ -656,8 +658,8 @@ Procedure UpdateLayers()
   Next
 EndProcedure
 ; IDE Options = PureBasic 6.41 - C Backend (MacOS X - arm64)
-; CursorPosition = 633
-; FirstLine = 604
+; CursorPosition = 399
+; FirstLine = 373
 ; Folding = --
 ; EnableXP
 ; DPIAware
