@@ -1,16 +1,10 @@
 ﻿;===========================
 ; 9-slice Vehicles Generator
 ;
-; by DjPoke (c) 2023
+; by DjPoke (c) 2023-2026
 ;===========================
 
 ; constants
-CompilerIf #PB_Compiler_OS = #PB_OS_Windows
-  #SLASH = "\"
-CompilerElse
-  #SLASH = "/"
-CompilerEndIf
-
 #render = 10
 #finalRender = 1000
 #croppedRender = 2000
@@ -49,7 +43,22 @@ d$(5) = "Weapons"
 
 Global colorPreset = 0
 
-Global dir$ = GetCurrentDirectory()
+Global dir$ = GetPathPart(ProgramFilename())
+
+
+CompilerIf #PB_Compiler_Debugger
+  dir$ = #PB_Compiler_FilePath
+CompilerElse
+  dir$ = GetPathPart(ProgramFilename())
+
+  CompilerIf #PB_Compiler_OS = #PB_OS_MacOS
+    pos = FindString(dir$, ".app/Contents/MacOS/")
+
+    If pos > 0
+      dir$ = GetPathPart(Left(dir$, pos + 3))
+    EndIf
+  CompilerEndIf
+CompilerEndIf
 
 ; open the window
 If OpenWindow(0, 0, 0, 800, 600, "9-slice Vehicles Generator", #PB_Window_SystemMenu|#PB_Window_TitleBar|#PB_Window_ScreenCentered|#PB_Window_MinimizeGadget)
@@ -361,18 +370,20 @@ Procedure UpdateSpriteLists()
   For i = 3 To 7
     If CountGadgetItems(i) = 0
       AddGadgetItem(i, -1, "Not selected yet")
-      
-      If ExamineDirectory(0, d$(i - 2), "*.png")
+
+      If ExamineDirectory(0, dir$ + d$(i - 2), "*.png")
         While NextDirectoryEntry(0)
           If DirectoryEntryType(0) = #PB_DirectoryEntry_File
             AddGadgetItem(i, -1, DirectoryEntryName(0))
           EndIf
         Wend
-        
+
         FinishDirectory(0)
+      Else
+        Debug "Directory not found: " + dir$ + d$(i - 2)
       EndIf
     EndIf
-    
+
     SetGadgetState(i, 0)
   Next
 EndProcedure
@@ -594,23 +605,32 @@ EndProcedure
 ; load gadget image
 Procedure LoadGadgetImage(i.i)
   If GetGadgetState(i + 2) > 0
-    LoadImage(i, dir$ + d$(i) + #SLASH + GetGadgetItemText(i + 2, GetGadgetState(i + 2)))
+
+    file$ = dir$ + d$(i) + #PS$ + GetGadgetItemText(i + 2, GetGadgetState(i + 2))
+
+    If LoadImage(i, file$) = 0
+      MessageRequester("Error", "Can't load image: " + file$)
+      ProcedureReturn
+    EndIf
+
   ElseIf GetGadgetState(i + 2) = 0
-    CreateImage(i, 8, 8, 32, #PB_Image_Transparent)
+    CreateImage(i, 9, 9, 32, #PB_Image_Transparent)
+  Else
+    ProcedureReturn
   EndIf
-  
+
   width(i) = ImageWidth(i) / 3
   height(i) = ImageHeight(i) / 3
   sx(i) = 1
   sy(i) = 1
   x(i) = (256 - ((sx(i) + 2) * width(i))) / 2
   y(i) = (256 - ((sy(i) + 2) * height(i))) / 2
-  
+
   Draw9SliceSprite(i, sx(i), sy(i))
   UpdateCanvas()
-  
-  SetGadgetText(((i) * 2) + 6, Str(sx(i)))
-  SetGadgetText(((i) * 2) + 7, Str(sy(i)))
+
+  SetGadgetText(i * 2 + 6, Str(sx(i)))
+  SetGadgetText(i * 2 + 7, Str(sy(i)))
 EndProcedure
 
 ; update all layers
@@ -635,11 +655,11 @@ Procedure UpdateLayers()
     EndIf
   Next
 EndProcedure
-; IDE Options = PureBasic 6.01 LTS (Windows - x64)
-; CursorPosition = 140
-; FirstLine = 127
+; IDE Options = PureBasic 6.41 - C Backend (MacOS X - arm64)
+; CursorPosition = 633
+; FirstLine = 604
 ; Folding = --
 ; EnableXP
 ; DPIAware
-; UseIcon = Icons\Icon.ico
-; Executable = 9-slice Vehicles Generator.exe
+; UseIcon = Icons/Icon.icns
+; Executable = 9-slice Vehicles Generator.app

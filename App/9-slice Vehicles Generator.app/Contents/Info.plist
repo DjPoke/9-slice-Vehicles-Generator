@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+<key>CFBundleLocalizations</key>
+  <array>
+  <string>en</string>
+  <string>zh-Hans</string>
+  <string>zh-Hant</string>
+  <string>hi</string>
+  <string>es</string>
+  <string>fr</string>
+  <string>ar</string>
+  <string>bn</string>
+  <string>pt</string>
+  <string>ru</string>
+  <string>ja</string>
+  <string>pa</string>
+  <string>de</string>
+  <string>jv</string>
+  <string>ko</string>
+  <string>te</string>
+  <string>vi</string>
+  <string>mr</string>
+  <string>ta</string>
+  <string>tr</string>
+  <string>it</string>
+  <string>ur</string>
+  <string>th</string>
+  <string>gu</string>
+  <string>pl</string>
+  <string>uk</string>
+  <string>ml</string>
+  <string>kn</string>
+  <string>or</string>
+  <string>nl</string>
+  </array>
+  <key>CFBundleDevelopmentRegion</key>
+  <string>en</string>
+  <key>CFBundleExecutable</key>
+  <string>9-slice Vehicles Generator</string>
+  <key>CFBundleInfoDictionaryVersion</key>
+  <string>6.0</string>
+  <key>CFBundleIconFile</key>
+  <string>Icon.icns</string>
+  <key>CFBundlePackageType</key>
+  <string>APPL</string>
+  <key>CFBundleSignature</key>
+  <string>PURE</string>
+  <key>CFBundleVersion</key>
+  <string>0.1</string>
+  <key>CSResourcesFileMapped</key>
+  <true/>
+  <key>NSHighResolutionCapable</key>
+  <true/>
+  <key>LSAppNapIsDisabled</key>
+  <true/>
+</dict>
+</plist>
