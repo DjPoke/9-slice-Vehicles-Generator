@@ -348,6 +348,8 @@ If OpenWindow(0, 0, 0, 800, 600, "9-slice Vehicles Generator", #PB_Window_System
             UpdateLayers()
         EndSelect
     EndSelect
+    
+    Delay(1)
   ForEver
   
   CloseWindow(0)
@@ -370,20 +372,35 @@ Procedure UpdateSpriteLists()
   For i = 3 To 7
     If CountGadgetItems(i) = 0
       AddGadgetItem(i, -1, "Not selected yet")
+      
+      Dim temp$(1)
+      c.l = 1
 
       If ExamineDirectory(0, dir$ + d$(i - 2), "*.png")
         While NextDirectoryEntry(0)
           If DirectoryEntryType(0) = #PB_DirectoryEntry_File
-            AddGadgetItem(i, -1, DirectoryEntryName(0))
+            temp$(c) = DirectoryEntryName(0)
+            c = c + 1
+            ReDim temp$(c)
+            
           EndIf
         Wend
 
         FinishDirectory(0)
+        
+        c = c - 1
+        
+        ReDim temp$(c)
+        
+        SortArray(temp$(), #PB_Sort_Ascending) 
+        For j = 1 To c
+          AddGadgetItem(i, -1, temp$(j))
+        Next      
       Else
         Debug "Directory not found: " + dir$ + d$(i - 2)
       EndIf
     EndIf
-
+    
     SetGadgetState(i, 0)
   Next
 EndProcedure
@@ -658,8 +675,8 @@ Procedure UpdateLayers()
   Next
 EndProcedure
 ; IDE Options = PureBasic 6.41 - C Backend (MacOS X - arm64)
-; CursorPosition = 399
-; FirstLine = 373
+; CursorPosition = 395
+; FirstLine = 364
 ; Folding = --
 ; EnableXP
 ; DPIAware
